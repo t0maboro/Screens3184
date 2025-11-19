@@ -8,6 +8,10 @@ import com.customnativecomponent.NamingAwareEventType
 class CustomNativeComponentNativeLayoutEvent(surfaceId: Int, viewId: Int, val tabBarHeight: Int) : Event<CustomNativeComponentNativeLayoutEvent>(surfaceId, viewId) {
     override fun getEventName() = EVENT_HANE
 
+    override fun canCoalesce(): Boolean {
+        return false
+    }
+
     override fun getCoalescingKey(): Short = tabBarHeight.toShort() // if this fails something went seriously wrong anyway
 
     override fun getEventData(): WritableMap? =
