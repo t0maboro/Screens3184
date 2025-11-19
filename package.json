@@ -14,11 +14,11 @@
     "type": "components",
     "jsSrcsDir": "specs",
     "android": {
-      "javaPackageName": "com.webview"
+      "javaPackageName": "com.customnativecomponent"
     },
     "ios": {
       "componentProvider": {
-        "CustomWebView": "RCTWebView"
+        "CustomNativeComponent": "RCTCustomNativeComponent"
       }
     }
   },

@@ -1,16 +1,17 @@
 import React from 'react';
 import {Alert, StyleSheet, View} from 'react-native';
-import WebView from './specs/WebviewNativeComponent';
+import CustomComponent from './specs/CustomNativeComponent';
 
 function App(): React.JSX.Element {
   return (
     <View style={styles.container}>
-      <WebView
-        sourceURL="https://react.dev/"
-        style={styles.webview}
-        onScriptLoaded={() => {
-          Alert.alert('Page Loaded');
-        }}
+      <CustomComponent
+        style={styles.component}
+        onNativeLayout={event => {
+        console.log(
+          `Received tabBarHeight on JS side ${event.nativeEvent.tabBarHeight}`,
+        );
+      }}
       />
     </View>
   );
@@ -22,7 +23,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignContent: 'center',
   },
-  webview: {
+  component: {
     width: '100%',
     height: '100%',
   },

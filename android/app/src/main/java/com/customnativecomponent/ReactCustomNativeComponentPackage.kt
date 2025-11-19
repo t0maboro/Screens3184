@@ -1,4 +1,4 @@
-package com.webview
+package com.customnativecomponent
 
 import com.facebook.react.BaseReactPackage
 import com.facebook.react.bridge.NativeModule
@@ -7,22 +7,22 @@ import com.facebook.react.module.model.ReactModuleInfo
 import com.facebook.react.module.model.ReactModuleInfoProvider
 import com.facebook.react.uimanager.ViewManager
 
-class ReactWebViewPackage : BaseReactPackage() {
+class ReactCustomNativeComponentPackage : BaseReactPackage() {
   override fun createViewManagers(reactContext: ReactApplicationContext): List<ViewManager<*, *>> {
-    return listOf(ReactWebViewManager(reactContext))
+    return listOf(ReactCustomNativeComponentManager(reactContext))
   }
 
   override fun getModule(s: String, reactApplicationContext: ReactApplicationContext): NativeModule? {
     when (s) {
-      ReactWebViewManager.REACT_CLASS -> ReactWebViewManager(reactApplicationContext)
+      ReactCustomNativeComponentManager.REACT_CLASS -> ReactCustomNativeComponentManager(reactApplicationContext)
     }
     return null
   }
 
   override fun getReactModuleInfoProvider(): ReactModuleInfoProvider = ReactModuleInfoProvider {
-    mapOf(ReactWebViewManager.REACT_CLASS to ReactModuleInfo(
-      name = ReactWebViewManager.REACT_CLASS,
-      className = ReactWebViewManager.REACT_CLASS,
+    mapOf(ReactCustomNativeComponentManager.REACT_CLASS to ReactModuleInfo(
+      name = ReactCustomNativeComponentManager.REACT_CLASS,
+      className = ReactCustomNativeComponentManager.REACT_CLASS,
       canOverrideExistingModule = false,
       needsEagerInit = false,
       isCxxModule = false,
