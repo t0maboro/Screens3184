@@ -61,7 +61,7 @@ class ReactCustomNativeComponent(
     oldBottom: Int
   ) {
     val height = (bottom - top).pxToDp().toInt()
-    Log.d("ReactNativeJS", "emitting ${height}")
+    Log.d("ReactNativeJS", "emitting from native ${height}")
     emitBottomNavigationViewHeight(height)
   }
 
